@@ -1,16 +1,17 @@
 name: Java CI with Maven
 
 on:
-  push:
-    branches: [ "Experimental" ]
-    paths-ignore:
-      - '**/nativeSources/**'
-      - '.github/workflows/*_*Build.yml'
-  pull_request:
-    branches: [ "Experimental" ]
-    paths-ignore:
-      - '**/nativeSources/**'
-      - '.github/workflows/*_*Build.yml'
+  workflow_dispatch:
+  # push:
+  #   branches: [ "Experimental" ]
+  #   paths-ignore:
+  #     - '**/nativeSources/**'
+  #     - '.github/workflows/*_*Build.yml'
+  # pull_request:
+  #   branches: [ "Experimental" ]
+  #   paths-ignore:
+  #     - '**/nativeSources/**'
+  #     - '.github/workflows/*_*Build.yml'
 
 env:
   JAR_FILE: JoltPhysics-JavaFFM-5.7.0.jar

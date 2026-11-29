@@ -102,6 +102,8 @@ typedef struct JPH_DebugRendererSimpleFunctions {
 	void (*DrawLine)(JPH_Vec3 const* inFrom, JPH_Vec3 const* inTo, JPH_Color* inColor);
 	/// Draw text
 	void (*DrawText3D)(JPH_Vec3 const* inPosition, JPH_StringView const* inString, JPH_Color* inColor, float inHeight);
+	/// Draw a single back face culled triangle
+	void (*DrawTriangle)(JPH_Vec3 const* inV1, JPH_Vec3 const* inV2, JPH_Vec3 const* inV3, JPH_Color* inColor, JPH_ECastShadow inCastShadow);
 } JPH_DebugRendererSimpleFunctions;
 
 typedef struct JPH_CharacterContactListenerFunctions {

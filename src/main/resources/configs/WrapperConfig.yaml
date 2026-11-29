@@ -1238,10 +1238,10 @@ records:
     header-file: <Jolt/Physics/Constraints/ConstraintPart/RotationEulerConstraintPart.h>
   - name: RotationQuatConstraintPart
     header-file: <Jolt/Physics/Constraints/ConstraintPart/RotationQuatConstraintPart.h>
-  - name: RRayCast
-    header-file: <Jolt/Physics/Collision/RayCast.h>
-  - name: RShapeCast
-    header-file: <Jolt/Physics/Collision/ShapeCast.h>
+  # - name: RRayCast
+  #   header-file: <Jolt/Physics/Collision/RayCast.h>
+  # - name: RShapeCast
+  #   header-file: <Jolt/Physics/Collision/ShapeCast.h>
   # - name: RTTI
   #   header-file: <Jolt/Core/RTTI.h>
 
@@ -1555,6 +1555,61 @@ records:
     header-file: <Jolt/Physics/Vehicle/WheeledVehicleController.h>
 
 template-classes:
+  - name: CollisionCollector
+    declaration-template: jolt/CollisionCollectorDeclarationsTemplate.ftl
+    definition-template: jolt/CollisionCollectorDefinitionsTemplate.ftl
+    header-file: <Jolt/Physics/Collision/CollisionCollector.h>
+    instances:
+      - canonical-name: JPH::CollisionCollector<JPH::RayCastResult, JPH::CollisionCollectorTraitsCastRay>
+        arguments:
+          - type: JPH::RayCastResult
+          - type: JPH::CollisionCollectorTraitsCastRay
+        additional-data:
+          collectorName: CastRayCollector
+      - canonical-name: JPH::CollisionCollector<JPH::ShapeCastResult, JPH::CollisionCollectorTraitsCastShape>
+        arguments:
+          - type: JPH::ShapeCastResult
+          - type: JPH::CollisionCollectorTraitsCastShape
+        additional-data:
+          collectorName: CastShapeCollector
+      - canonical-name: JPH::CollisionCollector<JPH::CollidePointResult, JPH::CollisionCollectorTraitsCollideShape>
+        arguments:
+          - type: JPH::CollidePointResult
+          - type: JPH::CollisionCollectorTraitsCollideShape
+        additional-data:
+          collectorName: CollidePointCollector
+      - canonical-name: JPH::CollisionCollector<JPH::CollideShapeResult, JPH::CollisionCollectorTraitsCollideShape>
+        arguments:
+          - type: JPH::CollideShapeResult
+          - type: JPH::CollisionCollectorTraitsCollideShape
+        additional-data:
+          collectorName: CollideShapeCollector
+      - canonical-name: JPH::CollisionCollector<JPH::TransformedShape, JPH::CollisionCollectorTraitsCollideShape>
+        arguments:
+          - type: JPH::TransformedShape
+          - type: JPH::CollisionCollectorTraitsCollideShape
+        additional-data:
+          collectorName: TransformedShapeCollector
+    
+      - canonical-name: JPH::CollisionCollector<JPH::BroadPhaseCastResult, JPH::CollisionCollectorTraitsCastRay>
+        arguments:
+          - type: JPH::BroadPhaseCastResult
+          - type: JPH::CollisionCollectorTraitsCastRay
+        additional-data:
+          collectorName: RayCastBodyCollector
+      - canonical-name: JPH::CollisionCollector<JPH::BroadPhaseCastResult, JPH::CollisionCollectorTraitsCastShape>
+        arguments:
+          - type: JPH::BroadPhaseCastResult
+          - type: JPH::CollisionCollectorTraitsCastShape
+        additional-data:
+          collectorName: CastShapeBodyCollector
+      - canonical-name: JPH::CollisionCollector<JPH::BodyID, JPH::CollisionCollectorTraitsCollideShape>
+        arguments:
+          - type: JPH::BodyID
+          - type: JPH::CollisionCollectorTraitsCollideShape
+        additional-data:
+          collectorName: CollideShapeBodyCollector
+        
   - name: StaticArray
     declaration-template: jolt/StaticArrayDeclarationsTemplate.ftl
     definition-template: jolt/StaticArrayDefinitionsTemplate.ftl
@@ -2021,6 +2076,7 @@ callbacks:
     additional-methods:
       - DrawLine
       - DrawText3D
+      - DrawTriangle
   - name: CharacterContactListener
     header-file: <Jolt/Physics/Character/CharacterVirtual.h>
   - name: CharacterVsCharacterCollision

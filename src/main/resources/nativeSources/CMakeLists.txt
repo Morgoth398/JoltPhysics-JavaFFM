@@ -10,7 +10,7 @@ if (MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif ()
 
-add_library(joltc SHARED JoltC_Functions.cpp JoltC_Handwritten.cpp)
+add_library(joltc SHARED JoltC_Functions.cpp JoltC_Handwritten.cpp JoltC_CallbackFunctions.cpp JoltC_TemplateFunctions.cpp)
 
 if (MSVC)
     target_compile_options(joltc PRIVATE /GR-)
