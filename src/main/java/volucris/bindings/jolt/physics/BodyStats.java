@@ -3,9 +3,9 @@
  */
 package volucris.bindings.jolt.physics;
 
+import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
-import org.jspecify.annotations.Nullable;
 
 import static java.lang.foreign.ValueLayout.*;
 import static volucris.bindings.core.FFMUtils.*;
@@ -60,27 +60,31 @@ public final class BodyStats {
 		//@formatter:on
 	}
 
+	public BodyStats() {
+		this(Arena.ofAuto());
+	}
+	
+	/// Typed method of [#create].
+	public BodyStats(Arena arena) {
+		MemorySegment segment = create();
+	
+		if (segment.equals(MemorySegment.NULL))
+			throw new NullPointerException("Created segment is NULL.");
+	
+		this.segment = segment.reinterpret(arena, s -> destroy(s));
+	}
+
 	public BodyStats(MemorySegment segment) {
 		this.segment = segment;
 	}
 
-    public static MemorySegment ncreate() {
+    public static MemorySegment create() {
     	MethodHandle method = JPH_BODY_MANAGER_BODY_STATS_CREATE.get();
     	try {
     		return (MemorySegment) method.invokeExact();
     	} catch (Throwable e) {
     		throw new RuntimeException(e);
     	}
-    }
-    
-    /// Typed method of [#ncreate].
-    public final @Nullable BodyStats create() {
-    	MemorySegment segment = ncreate();
-    
-        if (segment.equals(MemorySegment.NULL))
-            return null;
-    	
-    	return new BodyStats(segment);
     }
     
     public static void destroy(
@@ -94,13 +98,6 @@ public final class BodyStats {
     	} catch (Throwable e) {
     		throw new RuntimeException(e);
     	}
-    }
-    
-    /// Typed method of [#destroy].
-    public final void destroy() {
-    	destroy(
-    		this.segment
-    	);
     }
     
     /// ```

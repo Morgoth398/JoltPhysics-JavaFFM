@@ -99,6 +99,24 @@ public sealed class Shape extends ShapeRefTarget
 	private static final LazyConstant<MethodHandle> JPH_SHAPE_IS_VALID_SCALE;
 	private static final LazyConstant<MethodHandle> JPH_SHAPE_MAKE_SCALE_VALID;
 	private static final LazyConstant<MethodHandle> JPH_SHAPE_DESTROY;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_SPHERE_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_BOX_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_TRIANGLE_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_CAPSULE_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_TAPERED_CAPSULE_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_CYLINDER_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_CONVEX_HULL_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_STATIC_COMPOUND_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_MUTABLE_COMPOUND_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_ROTATED_TRANSLATED_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_SCALED_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_OFFSET_CENTER_OF_MASS_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_MESH_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_HEIGHT_FIELD_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_SOFT_BODY_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_PLANE_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_TAPERED_CYLINDER_SHAPE;
+	private static final LazyConstant<MethodHandle> JPH_SHAPE_AS_EMPTY_SHAPE;
 
 	private MemorySegment segment;
 
@@ -153,6 +171,24 @@ public sealed class Shape extends ShapeRefTarget
 		JPH_SHAPE_IS_VALID_SCALE = downcallHandle("JPH_Shape_IsValidScale", JAVA_BOOLEAN, UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
 		JPH_SHAPE_MAKE_SCALE_VALID = downcallHandleVoid("JPH_Shape_MakeScaleValid", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
 		JPH_SHAPE_DESTROY = downcallHandleVoid("JPH_Shape_Destroy", UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_SPHERE_SHAPE = downcallHandle("JPH_Shape_AsSphereShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_BOX_SHAPE = downcallHandle("JPH_Shape_AsBoxShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_TRIANGLE_SHAPE = downcallHandle("JPH_Shape_AsTriangleShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_CAPSULE_SHAPE = downcallHandle("JPH_Shape_AsCapsuleShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_TAPERED_CAPSULE_SHAPE = downcallHandle("JPH_Shape_AsTaperedCapsuleShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_CYLINDER_SHAPE = downcallHandle("JPH_Shape_AsCylinderShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_CONVEX_HULL_SHAPE = downcallHandle("JPH_Shape_AsConvexHullShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_STATIC_COMPOUND_SHAPE = downcallHandle("JPH_Shape_AsStaticCompoundShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_MUTABLE_COMPOUND_SHAPE = downcallHandle("JPH_Shape_AsMutableCompoundShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_ROTATED_TRANSLATED_SHAPE = downcallHandle("JPH_Shape_AsRotatedTranslatedShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_SCALED_SHAPE = downcallHandle("JPH_Shape_AsScaledShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_OFFSET_CENTER_OF_MASS_SHAPE = downcallHandle("JPH_Shape_AsOffsetCenterOfMassShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_MESH_SHAPE = downcallHandle("JPH_Shape_AsMeshShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_HEIGHT_FIELD_SHAPE = downcallHandle("JPH_Shape_AsHeightFieldShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_SOFT_BODY_SHAPE = downcallHandle("JPH_Shape_AsSoftBodyShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_PLANE_SHAPE = downcallHandle("JPH_Shape_AsPlaneShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_TAPERED_CYLINDER_SHAPE = downcallHandle("JPH_Shape_AsTaperedCylinderShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_SHAPE_AS_EMPTY_SHAPE = downcallHandle("JPH_Shape_AsEmptyShape", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
 		//@formatter:on
 	}
 
@@ -1771,6 +1807,510 @@ public sealed class Shape extends ShapeRefTarget
     	destroy(
     		this.segment
     	);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asSphereShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_SPHERE_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asSphereShape].
+    public final @Nullable SphereShape asSphereShape() {
+    	MemorySegment segment = asSphereShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new SphereShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asBoxShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_BOX_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asBoxShape].
+    public final @Nullable BoxShape asBoxShape() {
+    	MemorySegment segment = asBoxShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new BoxShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asTriangleShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_TRIANGLE_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asTriangleShape].
+    public final @Nullable TriangleShape asTriangleShape() {
+    	MemorySegment segment = asTriangleShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new TriangleShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asCapsuleShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_CAPSULE_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asCapsuleShape].
+    public final @Nullable CapsuleShape asCapsuleShape() {
+    	MemorySegment segment = asCapsuleShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new CapsuleShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asTaperedCapsuleShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_TAPERED_CAPSULE_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asTaperedCapsuleShape].
+    public final @Nullable TaperedCapsuleShape asTaperedCapsuleShape() {
+    	MemorySegment segment = asTaperedCapsuleShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new TaperedCapsuleShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asCylinderShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_CYLINDER_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asCylinderShape].
+    public final @Nullable CylinderShape asCylinderShape() {
+    	MemorySegment segment = asCylinderShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new CylinderShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asConvexHullShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_CONVEX_HULL_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asConvexHullShape].
+    public final @Nullable ConvexHullShape asConvexHullShape() {
+    	MemorySegment segment = asConvexHullShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new ConvexHullShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asStaticCompoundShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_STATIC_COMPOUND_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asStaticCompoundShape].
+    public final @Nullable StaticCompoundShape asStaticCompoundShape() {
+    	MemorySegment segment = asStaticCompoundShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new StaticCompoundShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asMutableCompoundShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_MUTABLE_COMPOUND_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asMutableCompoundShape].
+    public final @Nullable MutableCompoundShape asMutableCompoundShape() {
+    	MemorySegment segment = asMutableCompoundShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new MutableCompoundShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asRotatedTranslatedShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_ROTATED_TRANSLATED_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asRotatedTranslatedShape].
+    public final @Nullable RotatedTranslatedShape asRotatedTranslatedShape() {
+    	MemorySegment segment = asRotatedTranslatedShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new RotatedTranslatedShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asScaledShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_SCALED_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asScaledShape].
+    public final @Nullable ScaledShape asScaledShape() {
+    	MemorySegment segment = asScaledShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new ScaledShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asOffsetCenterOfMassShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_OFFSET_CENTER_OF_MASS_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asOffsetCenterOfMassShape].
+    public final @Nullable OffsetCenterOfMassShape asOffsetCenterOfMassShape() {
+    	MemorySegment segment = asOffsetCenterOfMassShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new OffsetCenterOfMassShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asMeshShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_MESH_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asMeshShape].
+    public final @Nullable MeshShape asMeshShape() {
+    	MemorySegment segment = asMeshShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new MeshShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asHeightFieldShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_HEIGHT_FIELD_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asHeightFieldShape].
+    public final @Nullable HeightFieldShape asHeightFieldShape() {
+    	MemorySegment segment = asHeightFieldShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new HeightFieldShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asSoftBodyShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_SOFT_BODY_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asSoftBodyShape].
+    public final @Nullable SoftBodyShape asSoftBodyShape() {
+    	MemorySegment segment = asSoftBodyShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new SoftBodyShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asPlaneShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_PLANE_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asPlaneShape].
+    public final @Nullable PlaneShape asPlaneShape() {
+    	MemorySegment segment = asPlaneShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new PlaneShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asTaperedCylinderShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_TAPERED_CYLINDER_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asTaperedCylinderShape].
+    public final @Nullable TaperedCylinderShape asTaperedCylinderShape() {
+    	MemorySegment segment = asTaperedCylinderShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new TaperedCylinderShape(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asEmptyShape(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_SHAPE_AS_EMPTY_SHAPE.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asEmptyShape].
+    public final @Nullable EmptyShape asEmptyShape() {
+    	MemorySegment segment = asEmptyShape(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new EmptyShape(segment);
     }
     
     public MemorySegment memorySegment() {

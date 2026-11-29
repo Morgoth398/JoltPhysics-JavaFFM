@@ -2,7 +2,7 @@
 This project provides Java Bindings for [JoltPhysics](https://github.com/jrouwe/JoltPhysics) using the Java FFM API.
 
 The current state is experimental. The project uses a custom C wrapper and does not expose all features yet.
-Missing features are, for example, raycasting, the stream api, custom job systems and everything you find a placeholder object for.
+Missing features are, for example, the stream api, custom job systems and everything you find a placeholder object for.
 
 # Supported Platforms
 Windows, Linux and Mac are directly supported. All release native libraries were build using the [JoltC_ReleaseBuild](./.github/workflows/JoltC_ReleaseBuild.yml) workflow.
@@ -45,7 +45,7 @@ When creating an object (directly or indirectly), native memory will be allocate
 
 You have three options to manage the memory:
 
-1. Using Jolts reference counting. Always use the `Arena.global()` when creating the objects/ allocating the memory. Any other arena will cause the memory to be freed multiple times.
+1. Using Jolts reference counting. Always use the `Arena.global()` when creating the objects/ allocating the memory. Any other arena will cause the memory to be freed multiple times. Be aware that not every class uses reference counting.
 2. Managing the memory using `Arena.ofAuto()`, `Arena.ofConfined()` or `Arena.ofShared()`. If the class is reference counted you need to disable it with a call to `setEmbedded()`.
 3. Manually managing the memory without any arenas or reference counting. Use `Arena.global()` for any allocation and disable reference counting when applicable. If the memory should be freed you must manually call `className.destroy(myMemory)`.
 

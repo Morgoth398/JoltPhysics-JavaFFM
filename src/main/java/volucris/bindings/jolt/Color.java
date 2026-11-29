@@ -39,6 +39,10 @@ public final class Color {
 	private static final LazyConstant<MethodHandle> JPH_COLOR_GET_INTENSITY;
 	private static final LazyConstant<MethodHandle> JPH_COLOR_S_GET_DISTINCT_COLOR;
 	private static final LazyConstant<MethodHandle> JPH_COLOR_S_GREEN_RED_GRADIENT;
+	private static final LazyConstant<MethodHandle> JPH_COLOR_GET_RED_CHANNEL;
+	private static final LazyConstant<MethodHandle> JPH_COLOR_GET_GREEN_CHANNEL;
+	private static final LazyConstant<MethodHandle> JPH_COLOR_GET_BLUE_CHANNEL;
+	private static final LazyConstant<MethodHandle> JPH_COLOR_GET_ALPHA_CHANNEL;
 
 	private final MemorySegment segment;
 
@@ -70,6 +74,10 @@ public final class Color {
 		JPH_COLOR_GET_INTENSITY = downcallHandle("JPH_Color_GetIntensity", JAVA_BYTE, UNBOUNDED_ADDRESS);
 		JPH_COLOR_S_GET_DISTINCT_COLOR = downcallHandleVoid("JPH_Color_sGetDistinctColor", JAVA_INT, UNBOUNDED_ADDRESS);
 		JPH_COLOR_S_GREEN_RED_GRADIENT = downcallHandleVoid("JPH_Color_sGreenRedGradient", JAVA_FLOAT, UNBOUNDED_ADDRESS);
+		JPH_COLOR_GET_RED_CHANNEL = downcallHandle("JPH_Color_GetRedChannel", JAVA_BYTE, UNBOUNDED_ADDRESS);
+		JPH_COLOR_GET_GREEN_CHANNEL = downcallHandle("JPH_Color_GetGreenChannel", JAVA_BYTE, UNBOUNDED_ADDRESS);
+		JPH_COLOR_GET_BLUE_CHANNEL = downcallHandle("JPH_Color_GetBlueChannel", JAVA_BYTE, UNBOUNDED_ADDRESS);
+		JPH_COLOR_GET_ALPHA_CHANNEL = downcallHandle("JPH_Color_GetAlphaChannel", JAVA_BYTE, UNBOUNDED_ADDRESS);
 		//@formatter:on
 	}
 
@@ -638,11 +646,9 @@ public final class Color {
     }
     
     /// Typed method of [#getUInt32].
-    public final int getUInt32(
-    	Color self
-    ) {
+    public final int getUInt32() {
     	return getUInt32(
-    		self.memorySegment()
+    		this.segment
     	);
     }
     
@@ -666,11 +672,10 @@ public final class Color {
     
     /// Typed method of [#toVec4].
     public final void toVec4(
-    	Color self,
     	Vec4 outResult
     ) {
     	toVec4(
-    		self.memorySegment(),
+    		this.segment,
     		outResult.memorySegment()
     	);
     }
@@ -692,11 +697,9 @@ public final class Color {
     }
     
     /// Typed method of [#getIntensity].
-    public final byte getIntensity(
-    	Color self
-    ) {
+    public final byte getIntensity() {
     	return getIntensity(
-    		self.memorySegment()
+    		this.segment
     	);
     }
     
@@ -756,6 +759,86 @@ public final class Color {
     	sGreenRedGradient(
     		inValue,
     		outResult.memorySegment()
+    	);
+    }
+    
+    public static byte getRedChannel(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_COLOR_GET_RED_CHANNEL.get();
+    	try {
+    		return (byte) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#getRedChannel].
+    public final byte getRedChannel() {
+    	return getRedChannel(
+    		this.segment
+    	);
+    }
+    
+    public static byte getGreenChannel(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_COLOR_GET_GREEN_CHANNEL.get();
+    	try {
+    		return (byte) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#getGreenChannel].
+    public final byte getGreenChannel() {
+    	return getGreenChannel(
+    		this.segment
+    	);
+    }
+    
+    public static byte getBlueChannel(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_COLOR_GET_BLUE_CHANNEL.get();
+    	try {
+    		return (byte) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#getBlueChannel].
+    public final byte getBlueChannel() {
+    	return getBlueChannel(
+    		this.segment
+    	);
+    }
+    
+    public static byte getAlphaChannel(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_COLOR_GET_ALPHA_CHANNEL.get();
+    	try {
+    		return (byte) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#getAlphaChannel].
+    public final byte getAlphaChannel() {
+    	return getAlphaChannel(
+    		this.segment
     	);
     }
     

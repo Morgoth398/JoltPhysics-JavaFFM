@@ -69,7 +69,15 @@ public class JoltGenerator {
 				"JPH_CharacterVsCharacterCollisionFunctions",
 				"JPH_VehicleCollisionTesterFunctions",
 				"JPH_SoftBodyContactListenerFunctions",
-				"JPH_StateRecorderFilterFunctions"
+				"JPH_StateRecorderFilterFunctions",
+				"JPH_CastRayCollectorFunctions",
+				"JPH_CastShapeCollectorFunctions",
+				"JPH_CollidePointCollectorFunctions",
+				"JPH_CollideShapeCollectorFunctions",
+				"JPH_TransformedShapeCollectorFunctions",
+				"JPH_RayCastBodyCollectorFunctions",
+				"JPH_CastShapeBodyCollectorFunctions",
+				"JPH_CollideShapeBodyCollectorFunctions"
 		);
 
 		headerFile.getRecords(classes)

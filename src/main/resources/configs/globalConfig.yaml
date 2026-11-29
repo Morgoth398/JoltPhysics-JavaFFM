@@ -1,5 +1,19 @@
 naming:
   strip-prefixes:
+    - JPH_SupportFunction_
+    - JPH_RayCast_
+    - JPH_RRayCast_
+    - JPH_ShapeCast_
+    - JPH_RShapeCast_
+    - JPH_CastRayCollector_
+    - JPH_CastShapeCollector_
+    - JPH_CollidePointCollector_
+    - JPH_CollideShapeCollector_
+    - JPH_TransformedShapeCollector_
+    - JPH_RayCastBodyCollector_
+    - JPH_CastShapeBodyCollector_
+    - JPH_CollideShapeBodyCollector_
+    - JPH_SimCollideBodyVsBody_
     - JPH_SkeletalAnimationRef_
     - JPH_AnimationResult_
     - JPH_SkeletalAnimationKeyframe_
@@ -429,6 +443,7 @@ naming:
     JPH_DebugRendererFunctions_DrawText3D: DrawText3DFunction
     JPH_DebugRendererSimpleFunctions_DrawLine: DrawLineFunction
     JPH_DebugRendererSimpleFunctions_DrawText3D: DrawText3DFunction
+    JPH_DebugRendererSimpleFunctions_DrawTriangle: DrawTriangleFunction
     JPH_ObjectLayerFilterFunctions_ShouldCollide: ObjectLayerFilterShouldCollideFunction
     JPH_ObjectLayerPairFilterFunctions_ShouldCollide: ObjectLayerPairFilterShouldCollideFunction
     JPH_GroupFilterFunctions_CanCollide: CanCollideFunction
@@ -470,6 +485,14 @@ naming:
     JPH_StateRecorderFilterFunctions_ShouldSaveConstraint: ShouldSaveConstraintFunction
     JPH_StateRecorderFilterFunctions_ShouldSaveContact: ShouldSaveContactFunction
     JPH_StateRecorderFilterFunctions_ShouldRestoreContact: ShouldRestoreContactFunction
+    JPH_CastRayCollectorFunctions_AddHit: CastRayCollectorAddHitFunction
+    JPH_CastShapeCollectorFunctions_AddHit: CastShapeCollectorAddHitFunction
+    JPH_CollidePointCollectorFunctions_AddHit: CollidePointCollectorAddHitFunction
+    JPH_CollideShapeCollectorFunctions_AddHit: CollideShapeCollectorAddHitFunction
+    JPH_TransformedShapeCollectorFunctions_AddHit: TransformedShapeCollectorAddHitFunction
+    JPH_RayCastBodyCollectorFunctions_AddHit: RayCastBodyCollectorAddHitFunction
+    JPH_CastShapeBodyCollectorFunctions_AddHit: CastShapeBodyCollectorAddHitFunction
+    JPH_CollideShapeBodyCollectorFunctions_AddHit: CollideShapeBodyCollectorAddHitFunction
 
     JPH_CharacterVirtualExtendedUpdateSettings: ExtendedUpdateSettings
     JPH_CompoundShapeSubShape: SubShape
@@ -560,6 +583,8 @@ naming:
     JPH_EStatus: Status
     JPH_EBuildQuality: BuildQuality
     JPH_EAxis: Axis
+    JPH_ELRAType: LRAType
+    JPH_EShapeColor: ShapeColor 
 
     JPH_PlaneHandle: Plane
     JPH_Matrix44: Mat44
@@ -688,6 +713,8 @@ imports-registry:
   CollidePointCollector: volucris.bindings.jolt.collision.CollidePointCollector
   CollideSoftBodyVertexIterator: volucris.bindings.jolt.collision.CollideSoftBodyVertexIterator
   TransformedShapeCollector: volucris.bindings.jolt.collision.TransformedShapeCollector
+  CollideShapeCollector: volucris.bindings.jolt.collision.CollideShapeCollector
+  CastShapeCollector: volucris.bindings.jolt.collision.CastShapeCollector
 
   # ---------------- volucris.bindings.jolt.collision.broadPhase----------------
   BroadPhaseLayer: volucris.bindings.jolt.collision.broadPhase.BroadPhaseLayer
@@ -749,7 +776,6 @@ imports-registry:
 
   ShapeToIDMap: volucris.bindings.jolt.collision.shape.ShapeToIDMap
   IDToShapeMap: volucris.bindings.jolt.collision.shape.IDToShapeMap
-  CollideShapeCollector: volucris.bindings.jolt.collision.shape.CollideShapeCollector
 
   # ---------------- volucris.bindings.jolt.constraints ----------------
   ConeConstraint: volucris.bindings.jolt.constraints.ConeConstraint

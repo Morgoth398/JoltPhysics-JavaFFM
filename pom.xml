@@ -8,7 +8,7 @@
 
 	<name>${project.artifactId}</name>
 	<description>Java bindings for Jolt Physics using the Java FFM API</description>
-	<url>https://github.com/Morgoth398/Box3D-JavaFFM</url>
+	<url>https://github.com/Morgoth398/JoltPhysics-JavaFFM</url>
 
 	<licenses>
 		<license>
@@ -70,6 +70,7 @@
 				<version>3.6.2</version>
 				<configuration>
 					<minimizeJar>true</minimizeJar>
+					<outputFile>${project.build.directory}/${project.artifactId}-${project.version}-shaded.jar</outputFile>
 					<artifactSet>
 						<excludes>
 							<exclude>

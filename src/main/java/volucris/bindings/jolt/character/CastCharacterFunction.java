@@ -13,6 +13,7 @@ import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
+import volucris.bindings.jolt.collision.CastShapeCollector;
 import volucris.bindings.jolt.collision.ShapeCastSettings;
 import volucris.bindings.jolt.math.Mat44;
 import volucris.bindings.jolt.math.Vec3;

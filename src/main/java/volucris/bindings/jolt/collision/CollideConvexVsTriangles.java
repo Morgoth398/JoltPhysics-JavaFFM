@@ -6,7 +6,6 @@ package volucris.bindings.jolt.collision;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
-import volucris.bindings.jolt.collision.shape.CollideShapeCollector;
 import volucris.bindings.jolt.collision.shape.ConvexShape;
 import volucris.bindings.jolt.collision.shape.SubShapeID;
 import volucris.bindings.jolt.math.Mat44;

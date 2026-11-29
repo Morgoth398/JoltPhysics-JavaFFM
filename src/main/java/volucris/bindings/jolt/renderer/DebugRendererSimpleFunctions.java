@@ -23,9 +23,11 @@ public class DebugRendererSimpleFunctions
 
 	public static final VarHandle DRAW_LINE_HANDLE;
 	public static final VarHandle DRAW_TEXT3_D_HANDLE;
+	public static final VarHandle DRAW_TRIANGLE_HANDLE;
 
 	public static final long DRAW_LINE_BYTE_OFFSET;
 	public static final long DRAW_TEXT3_D_BYTE_OFFSET;
+	public static final long DRAW_TRIANGLE_BYTE_OFFSET;
 
 	private final MemorySegment segment;
 
@@ -33,14 +35,17 @@ public class DebugRendererSimpleFunctions
 		//@formatter:off
 		LAYOUT = MemoryLayout.structLayout(
 		    UNBOUNDED_ADDRESS.withName("DrawLine"),
-		    UNBOUNDED_ADDRESS.withName("DrawText3D")
+		    UNBOUNDED_ADDRESS.withName("DrawText3D"),
+		    UNBOUNDED_ADDRESS.withName("DrawTriangle")
 		).withName("JPH_DebugRendererSimpleFunctions").withByteAlignment(8);
 		
 		DRAW_LINE_HANDLE = LAYOUT.varHandle(PathElement.groupElement("DrawLine"));
 		DRAW_TEXT3_D_HANDLE = LAYOUT.varHandle(PathElement.groupElement("DrawText3D"));
+		DRAW_TRIANGLE_HANDLE = LAYOUT.varHandle(PathElement.groupElement("DrawTriangle"));
 		
 		DRAW_LINE_BYTE_OFFSET = LAYOUT.byteOffset(PathElement.groupElement("DrawLine"));
 		DRAW_TEXT3_D_BYTE_OFFSET = LAYOUT.byteOffset(PathElement.groupElement("DrawText3D"));
+		DRAW_TRIANGLE_BYTE_OFFSET = LAYOUT.byteOffset(PathElement.groupElement("DrawTriangle"));
 		//@formatter:on
 	}
 
@@ -91,6 +96,24 @@ public class DebugRendererSimpleFunctions
     		return null;
     	
     	return DrawText3DFunction.get(segment);
+    }
+    
+    /// @see #drawTriangle()
+    public DebugRendererSimpleFunctions drawTriangle(DrawTriangleFunction drawTriangle) {
+    	DRAW_TRIANGLE_HANDLE.set(segment, 0L, drawTriangle.memorySegment());
+    	return this;
+    }
+    
+    /// ```
+    /// Draw a single back face culled triangle
+    /// ```
+    public @Nullable DrawTriangleFunction drawTriangle() {
+    	MemorySegment segment = (MemorySegment) DRAW_TRIANGLE_HANDLE.get(this.segment, 0L);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return DrawTriangleFunction.get(segment);
     }
     
     @Override

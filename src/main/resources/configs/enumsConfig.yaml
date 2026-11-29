@@ -2,6 +2,19 @@ package-name: volucris.bindings.jolt.enums
 directory: src/main/java/volucris/bindings/jolt/enums
 generate-all: true
 configs:
+  - name: JPH_EShapeColor
+    name-mappings:
+      JPH_EShapeColor_InstanceColor: INSTANCE_COLOR
+      JPH_EShapeColor_ShapeTypeColor: SHAPE_TYPE_COLOR
+      JPH_EShapeColor_MotionTypeColor: MOTION_TYPE_COLOR
+      JPH_EShapeColor_SleepColor: SLEEP_COLOR
+      JPH_EShapeColor_IslandColor: ISLAND_COLOR
+      JPH_EShapeColor_MaterialColor: MATERIAL_COLOR
+  - name: JPH_ELRAType
+    name-mappings:
+      JPH_ELRAType_None: NONE
+      JPH_ELRAType_EuclideanDistance: EUCLIDEAN_DISTANCE
+      JPH_ELRAType_GeodesicDistance: GEODESIC_DISTANCE
   - name: JPH_EBackFaceMode
     name-mappings:
       JPH_EBackFaceMode_IgnoreBackFaces: IGNORE_BACK_FACES

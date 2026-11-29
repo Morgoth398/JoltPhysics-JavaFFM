@@ -7,7 +7,6 @@ import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
 import volucris.bindings.jolt.body.BodyFilter;
 import volucris.bindings.jolt.collision.broadPhase.BroadPhaseLayerFilter;
-import volucris.bindings.jolt.collision.shape.CollideShapeCollector;
 import volucris.bindings.jolt.collision.shape.Shape;
 import volucris.bindings.jolt.geometry.AABox;
 import volucris.bindings.jolt.math.Mat44;

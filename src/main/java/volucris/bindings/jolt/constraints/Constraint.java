@@ -6,6 +6,7 @@ package volucris.bindings.jolt.constraints;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
+import org.jspecify.annotations.Nullable;
 import volucris.bindings.jolt.StateRecorder;
 import volucris.bindings.jolt.body.BodyID;
 import volucris.bindings.jolt.math.Vec3;
@@ -47,6 +48,19 @@ public sealed class Constraint extends ConstraintRefTarget
 	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_RESTORE_STATE;
 	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_GET_CONSTRAINT_SETTINGS;
 	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_DESTROY;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_FIXED_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_POINT_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_HINGE_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_SLIDER_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_DISTANCE_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_CONE_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_SWING_TWIST_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_SIX_DOFCONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_PATH_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_VEHICLE_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_RACK_AND_PINION_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_GEAR_CONSTRAINT;
+	private static final LazyConstant<MethodHandle> JPH_CONSTRAINT_AS_PULLEY_CONSTRAINT;
 
 	private MemorySegment segment;
 
@@ -81,6 +95,19 @@ public sealed class Constraint extends ConstraintRefTarget
 		JPH_CONSTRAINT_RESTORE_STATE = downcallHandleVoid("JPH_Constraint_RestoreState", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
 		JPH_CONSTRAINT_GET_CONSTRAINT_SETTINGS = downcallHandleVoid("JPH_Constraint_GetConstraintSettings", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
 		JPH_CONSTRAINT_DESTROY = downcallHandleVoid("JPH_Constraint_Destroy", UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_FIXED_CONSTRAINT = downcallHandle("JPH_Constraint_AsFixedConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_POINT_CONSTRAINT = downcallHandle("JPH_Constraint_AsPointConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_HINGE_CONSTRAINT = downcallHandle("JPH_Constraint_AsHingeConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_SLIDER_CONSTRAINT = downcallHandle("JPH_Constraint_AsSliderConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_DISTANCE_CONSTRAINT = downcallHandle("JPH_Constraint_AsDistanceConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_CONE_CONSTRAINT = downcallHandle("JPH_Constraint_AsConeConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_SWING_TWIST_CONSTRAINT = downcallHandle("JPH_Constraint_AsSwingTwistConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_SIX_DOFCONSTRAINT = downcallHandle("JPH_Constraint_AsSixDOFConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_PATH_CONSTRAINT = downcallHandle("JPH_Constraint_AsPathConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_VEHICLE_CONSTRAINT = downcallHandle("JPH_Constraint_AsVehicleConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_RACK_AND_PINION_CONSTRAINT = downcallHandle("JPH_Constraint_AsRackAndPinionConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_GEAR_CONSTRAINT = downcallHandle("JPH_Constraint_AsGearConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
+		JPH_CONSTRAINT_AS_PULLEY_CONSTRAINT = downcallHandle("JPH_Constraint_AsPulleyConstraint", UNBOUNDED_ADDRESS, UNBOUNDED_ADDRESS);
 		//@formatter:on
 	}
 
@@ -812,6 +839,370 @@ public sealed class Constraint extends ConstraintRefTarget
     	destroy(
     		this.segment
     	);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asFixedConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_FIXED_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asFixedConstraint].
+    public final @Nullable FixedConstraint asFixedConstraint() {
+    	MemorySegment segment = asFixedConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new FixedConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asPointConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_POINT_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asPointConstraint].
+    public final @Nullable PointConstraint asPointConstraint() {
+    	MemorySegment segment = asPointConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new PointConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asHingeConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_HINGE_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asHingeConstraint].
+    public final @Nullable HingeConstraint asHingeConstraint() {
+    	MemorySegment segment = asHingeConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new HingeConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asSliderConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_SLIDER_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asSliderConstraint].
+    public final @Nullable SliderConstraint asSliderConstraint() {
+    	MemorySegment segment = asSliderConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new SliderConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asDistanceConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_DISTANCE_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asDistanceConstraint].
+    public final @Nullable DistanceConstraint asDistanceConstraint() {
+    	MemorySegment segment = asDistanceConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new DistanceConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asConeConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_CONE_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asConeConstraint].
+    public final @Nullable ConeConstraint asConeConstraint() {
+    	MemorySegment segment = asConeConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new ConeConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asSwingTwistConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_SWING_TWIST_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asSwingTwistConstraint].
+    public final @Nullable SwingTwistConstraint asSwingTwistConstraint() {
+    	MemorySegment segment = asSwingTwistConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new SwingTwistConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asSixDOFConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_SIX_DOFCONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asSixDOFConstraint].
+    public final @Nullable SixDOFConstraint asSixDOFConstraint() {
+    	MemorySegment segment = asSixDOFConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new SixDOFConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asPathConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_PATH_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asPathConstraint].
+    public final @Nullable PathConstraint asPathConstraint() {
+    	MemorySegment segment = asPathConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new PathConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asVehicleConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_VEHICLE_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asVehicleConstraint].
+    public final @Nullable VehicleConstraint asVehicleConstraint() {
+    	MemorySegment segment = asVehicleConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new VehicleConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asRackAndPinionConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_RACK_AND_PINION_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asRackAndPinionConstraint].
+    public final @Nullable RackAndPinionConstraint asRackAndPinionConstraint() {
+    	MemorySegment segment = asRackAndPinionConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new RackAndPinionConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asGearConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_GEAR_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asGearConstraint].
+    public final @Nullable GearConstraint asGearConstraint() {
+    	MemorySegment segment = asGearConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new GearConstraint(segment);
+    }
+    
+    /// ```
+    /// WRAPPER INFO: Helper method for downcasting. Returns nullptr when casting not possible
+    /// ```
+    public static MemorySegment asPulleyConstraint(
+    	MemorySegment self
+    ) {
+    	MethodHandle method = JPH_CONSTRAINT_AS_PULLEY_CONSTRAINT.get();
+    	try {
+    		return (MemorySegment) method.invokeExact(
+    			self
+    		);
+    	} catch (Throwable e) {
+    		throw new RuntimeException(e);
+    	}
+    }
+    
+    /// Typed method of [#asPulleyConstraint].
+    public final @Nullable PulleyConstraint asPulleyConstraint() {
+    	MemorySegment segment = asPulleyConstraint(
+    		this.segment
+    	);
+    
+    	if (segment.equals(MemorySegment.NULL))
+    		return null;
+    	
+    	return new PulleyConstraint(segment);
     }
     
     public MemorySegment memorySegment() {

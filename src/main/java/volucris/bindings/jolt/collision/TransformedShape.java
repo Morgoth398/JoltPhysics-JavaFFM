@@ -10,7 +10,6 @@ import org.jspecify.annotations.Nullable;
 import volucris.bindings.core.NativePointerArray;
 import volucris.bindings.jolt.SupportingFace;
 import volucris.bindings.jolt.body.BodyID;
-import volucris.bindings.jolt.collision.shape.CollideShapeCollector;
 import volucris.bindings.jolt.collision.shape.GetTrianglesContext;
 import volucris.bindings.jolt.collision.shape.Shape;
 import volucris.bindings.jolt.collision.shape.ShapeRefConst;

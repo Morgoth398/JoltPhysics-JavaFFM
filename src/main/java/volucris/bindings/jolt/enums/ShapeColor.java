@@ -3,31 +3,31 @@
  */
 package volucris.bindings.jolt.enums;
 
-public final class EShapeColor {
+public final class ShapeColor {
 
     /// ```
     /// Random color per instance
     /// ```
-    public static final int JPH_E_SHAPE_COLOR_INSTANCE_COLOR = 0;
+    public static final int INSTANCE_COLOR = 0;
     /// ```
     /// Convex = green, scaled = yellow, compound = orange, mesh = red
     /// ```
-    public static final int JPH_E_SHAPE_COLOR_SHAPE_TYPE_COLOR = 1;
+    public static final int SHAPE_TYPE_COLOR = 1;
     /// ```
     /// Static = grey, keyframed = green, dynamic = random color per instance
     /// ```
-    public static final int JPH_E_SHAPE_COLOR_MOTION_TYPE_COLOR = 2;
+    public static final int MOTION_TYPE_COLOR = 2;
     /// ```
     /// Static = grey, keyframed = green, dynamic = yellow, sleeping = red
     /// ```
-    public static final int JPH_E_SHAPE_COLOR_SLEEP_COLOR = 3;
+    public static final int SLEEP_COLOR = 3;
     /// ```
     /// Static = grey, active = random color per island, sleeping = light grey
     /// ```
-    public static final int JPH_E_SHAPE_COLOR_ISLAND_COLOR = 4;
+    public static final int ISLAND_COLOR = 4;
     /// ```
     /// Color as defined by the PhysicsMaterial of the shape
     /// ```
-    public static final int JPH_E_SHAPE_COLOR_MATERIAL_COLOR = 5;
+    public static final int MATERIAL_COLOR = 5;
 
 }

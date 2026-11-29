@@ -65,6 +65,9 @@ callbacks:
   - name: JPH_DebugRendererSimpleFunctions_DrawText3D
     package-name: volucris.bindings.jolt.renderer
     directory: src/main/java/volucris/bindings/jolt/renderer
+  - name: JPH_DebugRendererSimpleFunctions_DrawTriangle
+    package-name: volucris.bindings.jolt.renderer
+    directory: src/main/java/volucris/bindings/jolt/renderer
 
   - name: JPH_ObjectLayerFilterFunctions_ShouldCollide
     package-name: volucris.bindings.jolt.collision
@@ -122,6 +125,9 @@ callbacks:
     directory: src/main/java/volucris/bindings/jolt
 
   - name: JPH_PhysicsStepListenerFunctions_OnStep
+    package-name: volucris.bindings.jolt.physics
+    directory: src/main/java/volucris/bindings/jolt/physics
+  - name: JPH_SimCollideBodyVsBodyCallback
     package-name: volucris.bindings.jolt.physics
     directory: src/main/java/volucris/bindings/jolt/physics
 
@@ -214,3 +220,32 @@ callbacks:
       - expression
       - message
       - file
+
+  - name: JPH_CastRayCollectorFunctions_AddHit
+    package-name: volucris.bindings.jolt.collision
+    directory: src/main/java/volucris/bindings/jolt/collision
+  - name: JPH_CastShapeCollectorFunctions_AddHit
+    package-name: volucris.bindings.jolt.collision
+    directory: src/main/java/volucris/bindings/jolt/collision
+  - name: JPH_CollidePointCollectorFunctions_AddHit
+    package-name: volucris.bindings.jolt.collision
+    directory: src/main/java/volucris/bindings/jolt/collision
+  - name: JPH_CollideShapeCollectorFunctions_AddHit
+    package-name: volucris.bindings.jolt.collision
+    directory: src/main/java/volucris/bindings/jolt/collision
+  - name: JPH_TransformedShapeCollectorFunctions_AddHit
+    package-name: volucris.bindings.jolt.collision
+    directory: src/main/java/volucris/bindings/jolt/collision
+  - name: JPH_RayCastBodyCollectorFunctions_AddHit
+    package-name: volucris.bindings.jolt.collision
+    directory: src/main/java/volucris/bindings/jolt/collision
+  - name: JPH_CastShapeBodyCollectorFunctions_AddHit
+    package-name: volucris.bindings.jolt.collision
+    directory: src/main/java/volucris/bindings/jolt/collision
+  - name: JPH_CollideShapeBodyCollectorFunctions_AddHit
+    package-name: volucris.bindings.jolt.collision
+    directory: src/main/java/volucris/bindings/jolt/collision
+
+  - name: JPH_SupportFunctionCallback
+    package-name: volucris.bindings.jolt.renderer
+    directory: src/main/java/volucris/bindings/jolt/renderer
