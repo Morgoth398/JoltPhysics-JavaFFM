@@ -8,7 +8,7 @@ Missing features are, for example, the stream api, custom job systems and everyt
 Windows, Linux and Mac are directly supported. All release native libraries were build using the [JoltC_ReleaseBuild](./.github/workflows/JoltC_ReleaseBuild.yml) workflow.
 
 # Building The Project
-1. Download [Java 26](https://adoptium.net/temurin/releases?version=26&mode=filter&os=any&arch=any)
+1. Download [Java 27](https://adoptium.net/temurin/releases?version=27&mode=filter&os=any&arch=any)
 2. Download the sources or clone the repo
 
 ### Using The Terminal
@@ -32,7 +32,7 @@ Windows, Linux and Mac are directly supported. All release native libraries were
 If you are using the Eclipse IDE, you do not need to build the project explicitly. You can import this project into a workspace and just add the Maven coordinates into the `pom.xml` file of any other Maven project in the same workspace. This works as Eclipse can resolve Maven dependencies directly from the workspace, without requiring the project to be installed into the local Maven repository.
 
 # Usage
-This project requires Java 26 and preview features enabled.
+This project requires Java 27 and preview features enabled.
 
 Before calling any method you need to load the native library. For that you can call ```JoltLoader.loadReleaseNativeLibrary()```. For using the debug libraries you need to download them yourself. They can be found as artifacts from the `JoltC_DebugBuild` workflow.
 
